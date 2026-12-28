@@ -42,14 +42,12 @@ jobs:
           HUGO_ENVIRONMENT: production
         run: |
           hugo \
-            --source site \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public   # <-- change to <your-folder>/public
-
+          path: ./public
   deploy:
     environment:
       name: github-pages
